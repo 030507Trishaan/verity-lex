@@ -62,5 +62,5 @@ addEventListener('pointerup', () => { d = null; });
 area.classList.add('js');
 document.getElementById('prev').onclick = () => pick((cur + 7) % 8);
 document.getElementById('next').onclick = () => pick((cur + 1) % 8);
-pick(0, true); shelf.scrollLeft = B[0][0] * box.clientWidth - 16;
+pick(0, true); shelf.scrollLeft = X[0] / 1800 * box.clientWidth - 8;
 }
