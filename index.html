@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website designs for Verity Lex</title>
+<meta name="description" content="Three website designs prepared for Mr Vipin K. Marya, Advocate, Gurugram.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website designs for Verity Lex">
+<meta property="og:description" content="Three website designs prepared for Mr Vipin K. Marya, Advocate, Gurugram.">
+<meta property="og:url" content="https://030507trishaan.github.io/verity-lex/">
+<meta property="og:image" content="https://030507trishaan.github.io/verity-lex/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1b1b1a;--soft:#5a5955;--rule:#d5d4cf}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 Spectral,Georgia,"Times New Roman",serif}
+h1,h2,p{margin:0;font-weight:400}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #b98a2f;outline-offset:2px}
+[hidden]{display:none!important}
+#cover{width:min(1240px,100% - 40px);margin-inline:auto;padding:52px 0 44px}
+h1{font-size:44px;line-height:1.1;font-weight:500;text-wrap:balance}
+#cover>p{font-size:20px;margin-top:12px;max-width:52ch}
+.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;margin-top:38px}
+.set a{display:block;text-decoration:none}
+.set img{display:block;width:100%;aspect-ratio:4/4.4;object-fit:cover;background:#222}
+.set h2{font-size:27px;font-weight:500;line-height:1.2;margin-top:16px}
+.set p{margin-top:6px;max-width:36ch}
+.set span{display:inline-block;margin-top:10px;padding:4px 0;text-decoration:underline;text-underline-offset:.24em}
+.set a:hover span{text-decoration-thickness:2px}
+#cover footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);color:var(--soft);font-size:16px}
+#one{height:100%;display:flex;flex-direction:column}
+#bar{display:flex;align-items:stretch;border-bottom:1px solid var(--rule);background:#fff;font-size:17px;line-height:1.2}
+#bar a{display:flex;align-items:center;min-height:50px;padding:0 20px;text-decoration:none}#bar a:hover{text-decoration:underline}
+#bar .all{border-right:1px solid var(--rule)}
+#bar a[aria-current]{background:var(--ink);color:#fff}
+iframe{flex:1;width:100%;border:0;background:#fff}
+@media (max-width:760px){
+#cover{padding:30px 0 34px}h1{font-size:33px}#cover>p{font-size:18px}
+.set{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:26px}.set img{aspect-ratio:1/1}.set h2{font-size:25px}
+#bar{font-size:15px}#bar a{flex:1 1 auto;justify-content:center;padding:0 8px;text-align:center}}
+</style>
+</head>
+<body>
+<main id="cover">
+<h1>Website designs for Verity Lex</h1>
+<p>Prepared for Mr Vipin K. Marya, Advocate. Each one opens as a working page. Press a picture to open it.</p>
+<div class="set">
+<a href="#nameplate"><img src="img/cover-nameplate.webp" width="800" height="880" alt="A brass nameplate on a dark green office door"><h2>The nameplate</h2><p>Your name on brass, on the door of the office. Move across it and the door turns in the light.</p><span>Open the nameplate</span></a>
+<a href="#library"><img src="img/cover-library.webp" width="800" height="880" alt="Leather-bound law volumes on a teak shelf"><h2>The law library</h2><p>One bound volume for each field of practice. Press a volume and it comes off the shelf.</p><span>Open the law library</span></a>
+<a href="#scales"><img src="img/cover-scales.webp" width="800" height="880" alt="Brass scales on a marble ledge in a blue niche"><h2>The scales</h2><p>Brass scales on a marble ledge. Move across to look around them.</p><span>Open the scales</span></a>
+</div>
+<footer>Drafts by Trishaan Pandit. The fields of practice are samples until you confirm them. Your enrolment details and qualifications are marked where they will go.</footer>
+</main>
+<div id="one" hidden>
+<nav id="bar" aria-label="Designs"><a class="all" href="#all">All designs</a><a href="#nameplate">Nameplate</a><a href="#library">Law library</a><a href="#scales">Scales</a></nav>
+<iframe id="f" title="Design"></iframe>
+</div>
+<script>
+{
+const pages = { nameplate: 'The nameplate', library: 'The law library', scales: 'The scales' };
+const $ = i => document.getElementById(i), f = $('f'); let cur = '';
+function route() {
+  const id = location.hash.slice(1), on = Object.keys(pages).includes(id);
+  $('cover').hidden = on; $('one').hidden = !on;
+  for (const a of $('bar').querySelectorAll('a')) a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  if (on && cur !== id) { cur = id; f.title = pages[id]; f.src = id + '.html'; }
+  if (!on) scrollTo(0, 0);
+}
+// set the view straight away: inside some viewers the address changes a moment later
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); location.hash = a.getAttribute('href'); route(); });
+addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>
